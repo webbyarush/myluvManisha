@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100b10;
+    color: #fff0f3;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+#flowers {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.flower {
+    position: absolute;
+    top: -50px;
+    color: #e9a5b7;
+    opacity: .75;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 0 8px #ff9dbb);
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #38202d, #100b10 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 20;
+    text-align: center;
+    padding: 25px;
+    transition: 1s;
+}
+
+#intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 9vw, 65px);
+    font-weight: 500;
+    color: #f7c5d2;
+    margin-bottom: 15px;
+}
+
+#intro p {
+    color: #d9bdc8;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 14px 35px;
+    border: 1px solid #d99aaa;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(120deg, #8c425c, #bd7189);
+    font-family: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #d77f9c;
+}
+
+main {
+    display: none;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    background: radial-gradient(ellipse at center, #432333 0%, #1b111b 50%, #100b10 100%);
+}
+
+.small {
+    color: #d99aaa;
+    letter-spacing: 5px;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 12vw, 90px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #f8d7df;
+}
+
+.hero h1 span {
+    color: #dc9caf;
+    font-style: italic;
+}
+
+.hero p {
+    color: #d7bac5;
+    margin-top: 25px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.line {
+    width: 65px;
+    height: 1px;
+    background: #d99aaa;
+    margin: 35px auto;
+}
+
+.section {
+    padding: 90px 22px;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: #f3c4d1;
+    margin-bottom: 20px;
+}
+
+.message {
+    max-width: 550px;
+    margin: auto;
+    color: #cdb9c2;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* Single photo */
+
+.single-photo {
+    width: min(85%, 360px);
+    height: 460px;
+    margin: 40px auto 0;
+    overflow: hidden;
+    border: 1px solid #d99aaa;
+    border-radius: 180px 180px 15px 15px;
+    box-shadow: 0 0 35px #a64e6b35;
+    animation: photoAppear 1.5s ease;
+}
+
+.single-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.single-photo:hover img {
+    transform: scale(1.06);
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 6vw, 42px);
+    font-style: italic;
+    color: #e9b3c2;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 35px 15px;
+    text-align: center;
+    color: #b58b9a;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width:500px) {
+    .single-photo {
+        height: 420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="flowers"></div>
+
+<!-- Opening Screen -->
+<div id="intro">
+    <p>A LITTLE SURPRISE FOR YOU</p>
+    <h1>Hey, Beautiful.</h1>
+    <p>I've made something just for you.</p>
+    <button onclick="openWebsite()">OPEN YOUR SURPRISE</button>
+</div>
+
+<main id="website">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="small">A LITTLE CORNER OF MY WORLD</div>
+        <h1>To My<br><span>Favourite Person.</span></h1>
+        <div class="line"></div>
+        <p>Some people make ordinary days feel magical.</p>
+    </section>
+
+    <!-- Letter -->
+    <section class="section">
+        <h2>A Letter For You</h2>
+
+        <div class="message">
+            I don't know how to put everything into words,
+            but I hope you know how special you are to me.
+            <br><br>
+            Your presence makes the little things feel
+            extraordinary. And if I could choose one
+            beautiful thing to keep in my life,
+            I'd choose you, again and again.
+            <br><br>
+            This little website is just a reminder
+            that someone thinks you're wonderful.
+        </div>
+    </section>
+
+    <!-- One Photo -->
+    <section class="section">
+        <h2>My Favourite View</h2>
+
+        <p class="message">
+            Some pictures are worth more than a thousand words.
+        </p>
+
+        <div class="single-photo">
+            <img src="herphoto.jpg" alt="My favourite person">
+        </div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="section">
+        <div class="quote">
+            "If beauty had a language,
+            the world would learn it by looking at you."
+        </div>
+
+        <div class="line"></div>
+
+        <h2>Always You.</h2>
+
+        <p class="message">
+            Made with love, especially for you.
+        </p>
+    </section>
+
+    <footer>
+        A LITTLE WEBSITE, A LOT OF LOVE.
+    </footer>
+
+</main>
+
+<script>
+
+// Opening animation
+function openWebsite() {
+    const intro = document.getElementById("intro");
+
+    intro.style.opacity = "0";
+
+    setTimeout(() => {
+        intro.style.display = "none";
+        document.getElementById("website").style.display = "block";
+        window.scrollTo(0, 0);
+    }, 900);
+}
+
+// Falling flower animation
+const container = document.getElementById("flowers");
+
+const flowers = ["✿", "❀", "✾", "❁"];
+
+for (let i = 0; i < 32; i++) {
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.innerHTML =
+        flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.left = Math.random() * 100 + "vw";
+
+    flower.style.fontSize =
+        (12 + Math.random() * 17) + "px";
+
+    flower.style.animationDuration =
+        (7 + Math.random() * 10) + "s";
+
+    flower.style.animationDelay =
+        (-Math.random() * 15) + "s";
+
+    container.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
